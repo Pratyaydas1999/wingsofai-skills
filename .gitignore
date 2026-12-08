@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Never commit a personal reference library or downloaded videos
+video-references/
+*.mp4
+*.mov
+*.mkv
+*.webm
+
+# Editor / local settings
+.vscode/
+.idea/
+.claude/settings.local.json

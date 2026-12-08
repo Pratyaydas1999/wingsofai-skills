@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reference Library</title>
+<style>
+:root{--bg:#f7f7f5;--surface:#fff;--text:#1c1c1a;--muted:#6b6b66;--line:#e2e2dd;--accent:#2f5bea;--accent-text:#fff;--chip:#eeeeea}
+@media (prefers-color-scheme:dark){:root{--bg:#141413;--surface:#1e1e1c;--text:#ecece8;--muted:#9a9a93;--line:#333330;--accent:#7b9bff;--accent-text:#0d0d0c;--chip:#2a2a27}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1200px;margin:0 auto;padding:24px 16px 64px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:baseline;justify-content:space-between;margin-bottom:16px}
+h1{font-size:1.5rem;margin:0}
+.count{color:var(--muted);font-size:.9rem}
+input[type=search]{width:100%;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);font:inherit}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 20px}
+.chip{border:1px solid var(--line);background:var(--chip);color:var(--text);padding:4px 10px;border-radius:999px;font:inherit;font-size:.82rem;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--accent);color:var(--accent-text);border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;text-align:left;padding:0;font:inherit;color:inherit}
+.card:hover,.card:focus-visible{border-color:var(--accent);outline:none}
+.thumb{aspect-ratio:16/9;background:var(--chip);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.85rem;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.title{font-weight:600;line-height:1.3}
+.sub{color:var(--muted);font-size:.82rem}
+.take{font-size:.9rem}
+.mini{display:flex;flex-wrap:wrap;gap:4px;margin-top:auto;padding-top:4px}
+.mini span{background:var(--chip);border-radius:6px;padding:1px 7px;font-size:.74rem;color:var(--muted)}
+.pending{color:#b45309;font-size:.78rem}
+.empty{color:var(--muted);text-align:center;padding:48px 0}
+dialog{border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--text);width:min(760px,calc(100vw - 24px));max-height:90vh;padding:0}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+.dhead{position:sticky;top:0;background:var(--surface);border-bottom:1px solid var(--line);padding:16px 20px;display:flex;gap:12px;justify-content:space-between;align-items:flex-start}
+.dhead h2{margin:0;font-size:1.2rem}
+.dbody{padding:4px 20px 20px}
+.dbody h2,.dbody h3,.dbody h4{margin:1.2em 0 .3em;font-size:1.05rem}
+.dbody ul,.dbody ol{padding-left:1.3em;margin:.3em 0}
+.dbody code{background:var(--chip);padding:1px 5px;border-radius:4px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button.act,a.act{background:var(--accent);color:var(--accent-text);border:0;border-radius:8px;padding:8px 14px;font:inherit;font-size:.9rem;cursor:pointer;text-decoration:none}
+button.sec,a.sec{background:var(--chip);color:var(--text)}
+.close{background:none;border:0;color:var(--muted);font-size:1.5rem;line-height:1;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><h1>Reference Library</h1><span class="count" id="count"></span></header>
+  <input type="search" id="q" placeholder="Search title, creator, tags, takeaway, breakdown…" aria-label="Search references">
+  <div class="tags" id="tags"></div>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" hidden>No references match. Clear the search or a tag filter.</div>
+</div>
+<dialog id="dlg" aria-labelledby="dtitle">
+  <div class="dhead">
+    <div>
+      <h2 id="dtitle"></h2><div class="sub" id="dsub"></div>
+      <div class="btns" id="dbtns"></div>
+    </div>
+    <button class="close" id="dclose" aria-label="Close">&times;</button>
+  </div>
+  <div class="dbody" id="dbody"></div>
+</dialog>
+<script id="data" type="application/json">[{"id": "2026-12-08_sample-why-prices-go-up", "title": "Sample: Why prices go up", "creator": "Sample Creator", "url": "https://example.com/why-prices-go-up", "platform": "youtube", "duration": "4:10", "added": "2026-12-08", "tags": ["hook-story", "analogy-driven", "2d-animation", "storytelling"], "takeaway": "Explains inflation through the story of one pizza shop, so the idea lands without jargon.", "thumb_url": "2026-12-08_sample-why-prices-go-up/frames/01-hook.svg", "pending": false, "body_html": "<h3>Hook<\/h3>\n<p>0:00-0:10 A short story about a pizza shop owner raising prices, with the question left open.<\/p>\n<h3>Structure<\/h3>\n<ul>\n<li>0:00 Story hook<\/li>\n<li>0:30 Same story, now with the economic term attached<\/li>\n<li>2:30 Zoom out: the same pattern across a whole country<\/li>\n<li>3:50 Callback to the pizza shop<\/li>\n<\/ul>\n<h3>Pacing<\/h3>\n<p>Medium. Longer holds on character scenes, faster cuts on the zoom-out.<\/p>\n<h3>Visual style<\/h3>\n<p>Flat 2D characters, warm palette, simple background loops.<\/p>\n<h3>Steal this<\/h3>\n<ol>\n<li>Tell the story first, name the concept after<\/li>\n<li>Return to the opening image at the end<\/li>\n<\/ol>"}, {"id": "2026-12-08_sample-how-a-bill-becomes-law", "title": "Sample: How a bill becomes law", "creator": "Sample Creator", "url": "https://example.com/how-a-bill-becomes-law", "platform": "youtube", "duration": "6:30", "added": "2026-12-08", "tags": ["hook-question", "whiteboard", "step-by-step", "conversational", "long-form"], "takeaway": "Whiteboard drawn live while the voice walks through five clear steps.", "thumb_url": "2026-12-08_sample-how-a-bill-becomes-law/frames/01-hook.svg", "pending": false, "body_html": "<h3>Hook<\/h3>\n<p>0:00-0:08 Starts with a question to the viewer, then immediately starts drawing the answer.<\/p>\n<h3>Structure<\/h3>\n<ul>\n<li>0:00 Question hook<\/li>\n<li>0:10 Overview: five boxes drawn left to right<\/li>\n<li>0:40 One step per minute, each ending with a one-line recap<\/li>\n<li>6:00 Full recap and CTA<\/li>\n<\/ul>\n<h3>Pacing<\/h3>\n<p>Slow and steady. The drawing speed sets the rhythm. Each step is about a minute.<\/p>\n<h3>Visual style<\/h3>\n<p>White background, black marker, one highlight colour for the key word in each step.<\/p>\n<h3>Steal this<\/h3>\n<ol>\n<li>Draw the whole outline first so viewers know where they are<\/li>\n<li>End each step with a one-line recap<\/li>\n<li>Highlight only one word per step<\/li>\n<\/ol>\n<h3>Avoid this<\/h3>\n<p>Long drawing sequences with no voice cue: the middle drags.<\/p>"}, {"id": "2026-12-08_sample-black-holes-in-60s", "title": "Sample: Black holes in 60s", "creator": "Sample Creator", "url": "https://example.com/black-holes-in-60s", "platform": "instagram", "duration": "1:00", "added": "2026-12-08", "tags": ["hook-bold-claim", "fast-pace", "short-form", "kinetic-type"], "takeaway": "Bold claim in the first second, then a hard cut every 1.5s with kinetic type.", "thumb_url": "2026-12-08_sample-black-holes-in-60s/frames/01-hook.svg", "pending": false, "body_html": "<h3>Hook<\/h3>\n<p>0:00-0:03 A single line of huge on-screen text makes a bold claim, voice-over says the same line. No intro, no logo.<\/p>\n<h3>Structure<\/h3>\n<ul>\n<li>0:00 Bold claim<\/li>\n<li>0:04 Three quick &quot;what if&quot; visuals<\/li>\n<li>0:35 The surprising fact that pays off the claim<\/li>\n<li>0:55 One-line CTA<\/li>\n<\/ul>\n<h3>Pacing<\/h3>\n<p>A cut roughly every 1.5 seconds. The only pause is a half-second silence right before the payoff.<\/p>\n<h3>Visual style<\/h3>\n<p>Dark background, one accent colour, large kinetic type, simple 2D shapes.<\/p>\n<h3>Steal this<\/h3>\n<ol>\n<li>Open with the claim, not the topic<\/li>\n<li>Use silence once, right before the payoff<\/li>\n<li>Keep one accent colour for the whole video<\/li>\n<\/ol>\n<h3>Avoid this<\/h3>\n<p>Too many on-screen words at once: viewers can&#x27;t read and listen.<\/p>"}, {"id": "2026-12-08_sample-3-first-edit-mistakes", "title": "Sample: 3 first-edit mistakes", "creator": "Sample Creator", "url": "https://example.com/3-first-edit-mistakes", "platform": "instagram", "duration": "0:42", "added": "2026-12-08", "tags": ["hook-question", "listicle", "fast-pace", "short-form", "strong-cta"], "takeaway": "Numbered list with a countdown, one mistake per beat, and a CTA tied to the last item.", "thumb_url": "2026-12-08_sample-3-first-edit-mistakes/frames/01-hook.svg", "pending": false, "body_html": "<h3>Hook<\/h3>\n<p>0:00-0:02 &quot;Stop doing this in your first edit&quot; over a screen recording.<\/p>\n<h3>Structure<\/h3>\n<ul>\n<li>0:00 Hook<\/li>\n<li>0:03 Mistake 1, 2, 3, each about 10 seconds with a number on screen<\/li>\n<li>0:36 CTA tied to mistake 3<\/li>\n<\/ul>\n<h3>Pacing<\/h3>\n<p>Very fast, but each number gets a short held frame so the list is easy to follow.<\/p>\n<h3>Visual style<\/h3>\n<p>Screen recording with zoom-ins, bold captions, one sticker per beat.<\/p>\n<h3>Steal this<\/h3>\n<ol>\n<li>Number every beat on screen<\/li>\n<li>Tie the CTA to the last point, not a generic &quot;follow me&quot;<\/li>\n<\/ol>"}]</script>
+<script>
+const ENTRIES = JSON.parse(document.getElementById('data').textContent);
+const $ = id => document.getElementById(id);
+const active = new Set();
+function el(tag, props = {}, ...kids){
+  const e = document.createElement(tag);
+  for (const [k,v] of Object.entries(props)){ if(k==='class') e.className=v; else if(k==='text') e.textContent=v; else e.setAttribute(k,v); }
+  kids.forEach(k => e.append(k)); return e;
+}
+function haystack(e){ return [e.title,e.creator,e.platform,e.takeaway,e.tags.join(' '),e.body_html.replace(/<[^>]+>/g,' ')].join(' ').toLowerCase(); }
+ENTRIES.forEach(e => e._h = haystack(e));
+
+const allTags = [...new Set(ENTRIES.flatMap(e => e.tags))].sort();
+function renderTags(){
+  const box = $('tags'); box.replaceChildren();
+  allTags.forEach(t => {
+    const b = el('button',{class:'chip',type:'button','aria-pressed':active.has(t)},t);
+    b.onclick = () => { active.has(t) ? active.delete(t) : active.add(t); renderTags(); render(); };
+    box.append(b);
+  });
+}
+function render(){
+  const q = $('q').value.trim().toLowerCase();
+  const words = q ? q.split(/\s+/) : [];
+  const shown = ENTRIES.filter(e => [...active].every(t => e.tags.includes(t)) && words.every(w => e._h.includes(w)));
+  $('count').textContent = shown.length === ENTRIES.length ? ENTRIES.length + ' reference' + (ENTRIES.length===1?'':'s') : shown.length + ' of ' + ENTRIES.length;
+  $('empty').hidden = shown.length > 0;
+  const grid = $('grid'); grid.replaceChildren();
+  shown.forEach(e => {
+    const thumb = el('div',{class:'thumb'});
+    if (e.thumb_url){ const i = el('img',{src:e.thumb_url,alt:'',loading:'lazy'}); i.onerror = () => thumb.replaceChildren('No thumbnail'); thumb.append(i); } else thumb.textContent = 'No thumbnail';
+    const body = el('div',{class:'body'},
+      el('div',{class:'title',text:e.title || e.id}),
+      el('div',{class:'sub',text:[e.creator,e.duration,e.platform].filter(Boolean).join(' · ')}),
+      el('div',{class:'take',text:e.takeaway || ''}));
+    if (e.pending) body.append(el('div',{class:'pending',text:'Breakdown pending'}));
+    const mini = el('div',{class:'mini'}); e.tags.forEach(t => mini.append(el('span',{text:t}))); body.append(mini);
+    const card = el('button',{class:'card',type:'button'},thumb,body);
+    card.onclick = () => openEntry(e);
+    grid.append(card);
+  });
+}
+async function copy(text, btn){
+  const old = btn.textContent;
+  try { await navigator.clipboard.writeText(text); }
+  catch { const t = el('textarea'); t.value = text; document.body.append(t); t.select(); try{document.execCommand('copy');}catch{} t.remove(); }
+  btn.textContent = 'Copied!'; setTimeout(() => btn.textContent = old, 1500);
+}
+function openEntry(e){
+  $('dtitle').textContent = e.title || e.id;
+  $('dsub').textContent = [e.creator,e.duration,e.platform,'added '+(e.added||'')].filter(Boolean).join(' · ');
+  const btns = $('dbtns'); btns.replaceChildren();
+  const use = el('button',{class:'act',type:'button',text:'Use this reference'});
+  use.onclick = () => copy('Use reference: ' + e.id, use);
+  btns.append(use);
+  if (/^https?:\/\//i.test(e.url||'')) btns.append(el('a',{class:'act sec',href:e.url,target:'_blank',rel:'noopener noreferrer',text:'Open original video'}));
+  const body = $('dbody');
+  if (e.pending) body.replaceChildren(el('p',{text:'The breakdown for this reference has not been written yet.'}));
+  else body.innerHTML = e.body_html;   // generated server-side from escaped markdown
+  $('dlg').showModal();
+}
+$('dclose').onclick = () => $('dlg').close();
+$('dlg').addEventListener('click', ev => { if (ev.target === $('dlg')) $('dlg').close(); });
+$('q').addEventListener('input', render);
+renderTags(); render();
+</script>
+</body>
+</html>

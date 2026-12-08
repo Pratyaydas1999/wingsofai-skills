@@ -1,0 +1,17 @@
+{
+  "id": "2026-12-08_sample-why-prices-go-up",
+  "title": "Sample: Why prices go up",
+  "creator": "Sample Creator",
+  "url": "https://example.com/why-prices-go-up",
+  "platform": "youtube",
+  "duration": "4:10",
+  "added": "2026-12-08",
+  "tags": [
+    "hook-story",
+    "analogy-driven",
+    "2d-animation",
+    "storytelling"
+  ],
+  "takeaway": "Explains inflation through the story of one pizza shop, so the idea lands without jargon.",
+  "thumbnail": "frames/01-hook.svg"
+}
