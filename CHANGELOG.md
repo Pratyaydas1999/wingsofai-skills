@@ -4,6 +4,9 @@ All notable changes to this repo. Newest first.
 
 ## [Unreleased]
 ### Added
+- **Reference Library page on claude.ai**: a private artifact that updates by itself when you add a reference. Search, tag filters, a frame strip and full breakdown per reference, and **Plan it**, which writes a video outline for your topic from that reference.
+- `gallery_row.py`: stages frames for upload and builds each reference's row for the page.
+- `sync` and `remove` commands.
 - `import_watch.py`: imports frames, transcript and Gemini notes from a `watch` report into an entry, and fills creator, duration and thumbnail.
 - `add_entry.py --check-only` to detect a duplicate link before spending time watching it.
 - Support for both `watch` engines (local frames + transcript, or Gemini answer).

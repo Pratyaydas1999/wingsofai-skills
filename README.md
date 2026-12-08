@@ -8,7 +8,7 @@ Each skill is a self-contained folder you copy into Claude. No coding needed.
 
 | Skill | What it does |
 |---|---|
-| [**ref-library**](skills/ref-library) | Build your own library of reference videos. Paste a link once, get a reusable breakdown (hook, structure, pacing, visuals), then browse your library in a searchable gallery and say `Use reference: <id>` to start a new video from it. |
+| [**ref-library**](skills/ref-library) | Build your own library of reference videos. Paste a link once, get a reusable breakdown (hook, structure, pacing, visuals), and browse it all in a private Reference Library page on claude.ai, where one click plans a new video from any reference. |
 
 More skills are coming. Star the repo to follow along.
 
