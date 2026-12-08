@@ -35,8 +35,9 @@ def normalise_url(url: str) -> str:
 def main() -> int:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--library", default=str(default_library()))
-    p.add_argument("--title", required=True)
+    p.add_argument("--title", default="")
     p.add_argument("--url", required=True)
+    p.add_argument("--check-only", action="store_true", help="only check whether the URL is already in the library")
     p.add_argument("--creator", default="")
     p.add_argument("--platform", default="other")
     p.add_argument("--duration", default="")
@@ -61,6 +62,12 @@ def main() -> int:
         if normalise_url(existing.get("url", "")) == wanted:
             print(f"ALREADY IN LIBRARY: {meta_path.parent}")
             return 2
+
+    if a.check_only:
+        print("NOT IN LIBRARY")
+        return 0
+    if not a.title.strip():
+        p.error("--title is required when creating an entry")
 
     base = f"{date.today().isoformat()}_{slugify(a.title)}"
     entry_id, n = base, 2

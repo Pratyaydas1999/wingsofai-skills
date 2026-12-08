@@ -65,4 +65,5 @@ The video file itself is never stored, only the link, transcript, a few frames a
 - `SKILL.md`: instructions Claude follows
 - `templates/`: breakdown template and default tag vocabulary
 - `scripts/add_entry.py`: creates a new entry folder (and detects duplicate links)
+- `scripts/import_watch.py`: copies frames, transcript and notes from a `watch` report into an entry
 - `scripts/build_gallery.py`: regenerates `library.html` and `index.md`

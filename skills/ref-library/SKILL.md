@@ -31,6 +31,7 @@ Call it `<LIB>`. Create it if missing (the scripts do this). Scripts live in thi
     meta.json             <- title, creator, url, platform, duration, added, tags, takeaway, thumbnail
     breakdown.md          <- the reusable analysis (the valuable part)
     transcript.txt
+    gemini-notes.md       <- only when watch used its Gemini engine
     frames/               <- 6-10 key frames only
 ```
 
@@ -38,18 +39,26 @@ Call it `<LIB>`. Create it if missing (the scripts do this). Scripts live in thi
 
 ### add `<link>`
 
-1. Run the `watch` skill on the link to get the transcript and frames.
-2. Scaffold the entry:
-   `python scripts/add_entry.py --library <LIB> --title "<title>" --url "<link>" --creator "<creator>" --platform "<youtube|instagram|tiktok|other>" --duration "<m:ss>" --tags "tag1,tag2" --takeaway "<one sentence>"`
-   - If it exits with code 2 the link is already in the library: tell the user and show the existing entry instead of duplicating it.
-   - Pick tags from `<LIB>/tags.md`. Add a new tag there only when nothing fits.
-3. Copy the transcript to `<id>/transcript.txt`. Copy **6-10** representative frames (hook, key visuals, payoff) into `<id>/frames/`. Set `"thumbnail"` in `meta.json` to the best frame (usually the hook).
-4. Fill in `<id>/breakdown.md` following the template headings exactly. Rules:
+`<WATCH>` is the installed `watch` skill folder (next to this skill, e.g. `~/.claude/skills/watch`). `<TMP>` is `<LIB>/.tmp` (ignored by the gallery).
+
+1. **Duplicate check:** `python scripts/add_entry.py --library <LIB> --url "<link>" --check-only`. Exit code 2 means it is already in the library: tell the user, show the existing entry, and stop.
+2. **Watch it.** If `watch` has not been set up yet (its `setup.py --json` says `first_run: true`), follow the watch skill's own first-run steps first. Then save the report to a file:
+   `python <WATCH>/scripts/watch.py "<link>" --detail efficient --question "<BREAKDOWN QUESTION>" --out-dir <TMP> > <TMP>/report.md`
+   Always pass `--detail efficient`: it spreads frames evenly across the whole video. The scene-based default can miss animated explainers almost entirely, because smooth transitions don't register as cuts.
+   where `<BREAKDOWN QUESTION>` is: *"Break this video down as a reference for making explainer videos: the hook in the first 5 seconds, the structure as timestamped beats, pacing (cuts per minute, holds), visual style, voice and script style, and 2-3 techniques worth reusing."*
+   - **Local engine:** the report lists frames and a transcript.
+   - **Gemini engine:** the report has `## Answer (from Gemini)` and no frames. For thumbnails, also run a light local pass if ffmpeg/yt-dlp are available: `python <WATCH>/scripts/watch.py "<link>" --engine local --detail efficient --max-frames 12 --out-dir <TMP> > <TMP>/frames-report.md`, and import that report too (step 4). If that fails, carry on without frames.
+3. **Create the entry** using the report's Title (shorten it if very long): `python scripts/add_entry.py --library <LIB> --title "<title>" --url "<link>" --platform "<youtube|instagram|tiktok|other>" --tags "tag1,tag2" --takeaway "<one sentence>"`. It prints the entry folder. Pick tags from `<LIB>/tags.md`; add a new tag there only when nothing fits. (You can set tags and takeaway now or after step 5 by editing `meta.json`.)
+4. **Import the evidence:** `python scripts/import_watch.py --entry "<entry folder>" --report <TMP>/report.md` (repeat with `frames-report.md` if you made one). It copies 8 evenly spaced frames, the transcript and any Gemini notes, and fills creator, duration and thumbnail.
+5. **Look and write.** View about 8-16 frames from the report, spread evenly from start to end (not only the 8 copied ones), and read the transcript or Gemini notes. Then fill in `<id>/breakdown.md` following the template headings exactly:
    - **Write in your own words.** Do not paste long transcript passages. Short phrases are fine.
    - Be concrete and timestamped ("0:00-0:05 opens with a question over a black screen"), not vague ("good hook").
    - "Steal this / Avoid this" must contain 2-3 specific, actionable items.
-5. Run `python scripts/build_gallery.py --library <LIB>`.
-6. Reply with: the entry id, the tags, the takeaway, and the path to `library.html`. Keep it short.
+   - Gemini's notes are evidence, not the breakdown: check them against the frames and rewrite.
+   - If the thumbnail frame is weak (blank, mid-transition), set `"thumbnail"` in `meta.json` to a better frame.
+6. **Clean up:** delete only the `Work dir` folders this run created (named at the end of each report) and the report files in `<TMP>`. Never delete `<TMP>` itself or anything outside it.
+7. Run `python scripts/build_gallery.py --library <LIB>`.
+8. Reply with: the entry id, the tags, the takeaway, and the path to `library.html`. Keep it short.
 
 Never store the video file itself. Only the link, transcript, a few frames and the user's analysis.
 
