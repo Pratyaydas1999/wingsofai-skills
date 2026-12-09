@@ -64,7 +64,7 @@ If the session has **no** artifact tools, skip every gallery step, keep using `l
 
 ### add `<link>`
 
-`<WATCH>` is the installed `watch` skill folder (next to this skill, e.g. `~/.claude/skills/watch`). `<TMP>` is `<LIB>/.tmp`.
+`<WATCH>` is the installed `watch` skill folder: the folder whose `SKILL.md` has `name: watch`. Look in `~/.claude/skills/watch` first; if it was installed as a plugin, search `~/.claude/plugins` for `skills/watch/SKILL.md`. `<TMP>` is `<LIB>/.tmp`.
 
 1. **Duplicate check:** `python scripts/add_entry.py --library <LIB> --url "<link>" --check-only`. Exit code 2 means it is already in the library: tell the user, show the existing entry, and stop.
 2. **Watch it.** If `watch` has not been set up yet (its `setup.py --json` says `first_run: true`), follow the watch skill's own first-run steps first. Then save the report to a file:

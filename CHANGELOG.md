@@ -14,6 +14,7 @@ All notable changes to this repo. Newest first.
 ### Fixed
 - Frames now cover the whole video (`--detail efficient`). Scene detection missed most of an animated explainer.
 - Gallery no longer overflows sideways on very narrow screens.
+- Finds the Watch skill when it was installed as a plugin, not only in `~/.claude/skills/watch`.
 
 ## [0.1.0] - 2026-12-08
 ### Added
